@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// PostToolUse (Edit|Write|MultiEdit): Prettier, tsc, and console.log check for JS/TS files.
+// PostToolUse (Edit|Write|MultiEdit): Prettier and console.log check for JS/TS files.
+// Type checking runs once per turn in stop-typecheck.js, not after every edit.
 // Findings go to Claude as additionalContext. Never blocks.
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
-const crypto = require('crypto')
 const { spawnSync } = require('child_process')
 
 const JS_TS = /\.(ts|tsx|js|jsx)$/
@@ -57,19 +57,10 @@ function runPrettier(file) {
   })
 }
 
-function typeErrors(file) {
-  const dir = findUp(file, (d) => fs.existsSync(path.join(d, 'tsconfig.json')))
-  if (!dir) return []
-  // Incremental build info in the temp dir makes repeat checks fast without touching the project.
-  const key = crypto.createHash('sha1').update(dir).digest('hex').slice(0, 12)
-  const buildInfo = path.join(os.tmpdir(), `claude-tsc-${key}.tsbuildinfo`)
-  const result = spawnSync(
-    'npx',
-    ['--no-install', 'tsc', '--noEmit', '--pretty', 'false', '--incremental', '--tsBuildInfoFile', buildInfo],
-    { cwd: dir, encoding: 'utf8', timeout: 90000 }
-  )
-  const rel = path.relative(dir, file)
-  return (result.stdout || '').split('\n').filter((line) => line.startsWith(rel)).slice(0, 10)
+// Queue the file for stop-typecheck.js, which runs tsc once when Claude finishes.
+function queueTypecheck(file, sessionId) {
+  const key = String(sessionId || 'default').replace(/[^\w-]/g, '')
+  fs.appendFileSync(path.join(os.tmpdir(), `claude-ts-queue-${key}.txt`), `${file}\n`)
 }
 
 function consoleLogLines(file) {
@@ -89,10 +80,7 @@ function run(input) {
   runPrettier(file)
 
   const notes = []
-  if (TS.test(file)) {
-    const errors = typeErrors(file)
-    if (errors.length) notes.push(`TypeScript errors in ${file}:\n${errors.join('\n')}`)
-  }
+  if (TS.test(file)) queueTypecheck(file, input.session_id)
   const logs = consoleLogLines(file)
   if (logs.length) notes.push(`console.log found in ${file}, remove before committing:\n${logs.join('\n')}`)
 

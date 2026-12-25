@@ -26,6 +26,8 @@ Never spawn an agent or a team of agents without asking first, every time. Say i
 
 If the user says no, do the work inline.
 
+One standing exception: a single `fresh-critic` per review round on work other people will see, two rounds max. No need to ask for that one.
+
 ## Parallel Task Execution
 
 Once agents are approved, run independent ones in parallel:

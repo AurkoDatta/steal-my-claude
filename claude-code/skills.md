@@ -1,6 +1,6 @@
 # Skills outside plugins
 
-These skills live in `~/.claude/skills/`. None are copied into this repo; each comes from its upstream source. All are optional. Installing one runs third-party code, so read the repository first if you have not used it.
+This repo has three skills of its own in `claude-code/skills/` (`handoff`, `round-two`, `pm-brief`); SETUP.md Phase 6 copies them. The skills below also live in `~/.claude/skills/`, but none are copied into this repo; each comes from its upstream source. All are optional. Installing one runs third-party code, so read the repository first if you have not used it.
 
 ## Installed with the `skills` CLI
 

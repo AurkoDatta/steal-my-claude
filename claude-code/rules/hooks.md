@@ -14,7 +14,9 @@
 
 - **SessionStart** (`session-prompt.sh`): prints `~/.claude/claude-setup.md` down to its "Reference" heading
 - **PreToolUse, Write** (`ask-before-doc-file.js`): asks the user before creating a new stray .md/.txt file
-- **PostToolUse, Edit/Write/MultiEdit** (`post-edit-check.js`): Prettier on JS/TS (only when the project has a Prettier config), incremental `tsc` on .ts/.tsx, warning on real `console.log(` calls
+- **PostToolUse, Edit/Write/MultiEdit** (`post-edit-check.js`): Prettier on JS/TS (only when the project has a Prettier config), warning on real `console.log(` calls; queues .ts/.tsx files for the Stop type check
+- **Stop** (`stop-typecheck.js`): runs `tsc` once per turn for the queued files and sends errors back once
+- **UserPromptSubmit** (`prompt-nudge.js`): turns "make it better", redo requests and undescribed visual problems into specific instructions
 - **Stop** (`stop-console-log-audit.js`): warns if changed JS/TS files (unstaged, staged, or untracked) still contain `console.log(` calls
 
 ### From plugins

@@ -9,11 +9,13 @@ Default model is set in `~/.claude/settings.json` (`/model` to change). Run `/mo
 - Simple, well-defined edits
 - Worker agents in multi-agent systems
 
-**Sonnet 5.5** (balanced, current default):
+**Sonnet 5.6** (balanced, current default; start at medium effort):
 - Main development work
 - Complex coding tasks
 
-**Opus 5.5** (deepest reasoning, advisor model):
+**Opus 5.6** (start at medium effort, low when I check every reply):
+- Anything with drawings, screenshots, 3D or a mouse
+- Open problems with a score to beat
 - Complex architectural decisions
 - Maximum reasoning requirements
 - Research and analysis tasks
@@ -36,7 +38,7 @@ Lower context sensitivity tasks:
 For complex tasks requiring deep reasoning:
 1. Use `ultrathink` for enhanced thinking
 2. Enable **Plan Mode** for structured approach
-3. "Rev the engine" with multiple critique rounds
+3. At most two critique rounds
 4. Split-role sub-agents only after the user agrees (see agents.md)
 
 ## Build Troubleshooting

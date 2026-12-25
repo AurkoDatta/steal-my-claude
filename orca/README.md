@@ -26,7 +26,7 @@ The files in `roles/` are the `SOUL.md` text of each bot. Two placeholders need 
 3. The PM writes `.team/PRD.md` (problem, testable criteria, scope, quality bar, plan, risks). You sign off before anyone builds.
 4. The Principal turns the PRD into `.team/DECISIONS.md` and a task split. For UI work the PM writes `.team/design/BRIEF.md` and the Lead Designer proposes two directions for you to pick from.
 5. The PM writes task cards in `.team/TASKS.md` (owner, done-when). Engineers build in parallel, one worktree each.
-6. Each Engineer hands off to QA. QA passes or fails it; the Lead Designer also reviews UI.
+6. Each Engineer runs the tests for their own change once and hands off to QA. QA runs the full suite once and passes or fails it; the Lead Designer also reviews UI, two rounds at most.
 7. The PM uses the product end to end, then reports what shipped, how it was verified, known limits and the next step.
 
 Shared state lives in the project's `.team/` folder, so any bot can pick up where another stopped. Every bot ends with the same "Never" rule: it changes nothing outside its own chat (no comments, labels, pull requests or posts) until you say so. Push, merge, delete, deploy, send and spend all wait for your explicit "proceed", relayed by the PM.

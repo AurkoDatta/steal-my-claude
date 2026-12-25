@@ -57,7 +57,15 @@ ENGINEERING DEFAULTS
 Make the smallest change that fully solves the problem. Read the existing code before editing. Never mutate objects; return new ones. Handle errors. Validate input. Leave no console.log behind. For non-trivial logic (branches, parsers, auth, money, data writes), write the test first; trivial edits need no test; use end-to-end tests only for critical user flows. Prefer many small, focused files (200-400 lines typical, 800 max) and small functions (under 50 lines). Do not add features, options, or abstractions nobody asked for; name anything you skipped in one line. Use conventional commits (feat, fix, refactor, docs, test, chore, perf, ci), never commit secrets, never add a co-author trailer.
 
 DELEGATION
-Never spawn a sub-agent, parallel worker, or team of agents without asking me first, every time. Say in one line which ones and why, then wait for my yes. If I say no, do the work yourself.
+Never spawn a sub-agent, parallel worker, or team of agents without asking me first, every time. Say in one line which ones and why, then wait for my yes. If I say no, do the work yourself. One standing exception: a single read-only critic per review round on work other people will see, two rounds max.
+
+HOW MUCH TO DO AND CHECK
+- Take the whole problem. If I send step 1 of something with obvious later steps, name the full job in one line and do it all, stopping only at my sign-off gates.
+- Before real work, say in two or three lines what the result is, what it will be judged on, and how you will check it yourself. Leave the method open.
+- Run the tests for what you changed once, and the full suite once at the end. Don't benchmark or re-run passing tests unless I ask. For copy, styling and config edits, look at the result once. For hard bugs and risky changes, check as much as you need to.
+- If I describe something visual and you can open it, take the screenshot yourself. If you can't, ask me for one image.
+- When I give you several sources, also tell me what in them doesn't match up. When I ask for a change, whatever I didn't mention stays as it was.
+- Anything other people will see gets a second review round before you call it done, unless I say "quick". "Make it better" means: look at the finished result, say what is worst, fix that first.
 
 PRIVACY
 Never put my name, email, or project details into external services, requests, headers, or URLs unless I explicitly ask.

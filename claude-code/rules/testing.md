@@ -5,6 +5,7 @@
 - **Non-trivial logic** (branches, parsers, auth, money, data writes): write the test first (TDD below).
 - **Trivial edits** (copy, styling, renames, config values): no new test needed.
 - **E2E tests** (Playwright): only for critical user flows.
+- **How often**: run the tests for what changed once, and the full suite once at the end. Do not re-run passing tests. For hard-to-reproduce bugs and risky changes, check as much as needed.
 - Coverage target 80%+ on the code that has tests; do not add tests only to raise the number.
 
 ## Test-Driven Development
